@@ -1,0 +1,13 @@
+Welcome to our lesson. Today we will build a page from simple components. Each component has a clear job.
+
+Think of three blocks. A header introduces the page. A card groups related information. A button starts an action.
+
+Now look at this example. The button changes color from blue to green. Its label stays the same.
+
+Here is the code. A button is a small function. It returns a button element with the label, Start.
+
+Follow these steps. First create a component. Then add it to the page. Finally check the result.
+
+Compare the two approaches. One long page is difficult to change. Small reusable components are easier to maintain.
+
+Remember the main idea. Components are small building blocks. Together they form a clear and useful interface. Thank you for watching.

@@ -1,0 +1,28 @@
+{
+  "export": {
+    "width": 1920,
+    "height": 1080,
+    "fps": 30,
+    "crf": 18,
+    "audioBitrate": "192k"
+  },
+  "preview": { "scale": 0.5, "crf": 28 },
+  "transcription": {
+    "model": "models/ggml-base.bin",
+    "language": "auto",
+    "threads": 4,
+    "binary": "whisper-cli"
+  },
+  "render": { "concurrency": 2, "retries": 1 },
+  "style": {
+    "background": "#10141d",
+    "panel": "#1b2331",
+    "text": "#f4f6fa",
+    "muted": "#a8b4c7",
+    "accent": "#a7ef75",
+    "secondary": "#78b7ff",
+    "fontFamily": "Arial, sans-serif",
+    "safeMargin": 72
+  },
+  "alignment": { "minConfidence": 0.5 }
+}
