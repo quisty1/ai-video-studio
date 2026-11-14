@@ -1,5 +1,31 @@
 # AI Video Studio
 
+[English](#english) · [Русский](#русский)
+
+## English
+
+A local production pipeline that adds explanatory visuals to an already edited lesson recording. It takes a finished MP4 and the full lesson script, aligns the text to the speech with whisper.cpp, and renders scenes with Remotion and FFmpeg. The original video and the order and speed of the narration are preserved. Subtitles, music and avatars are outside the base pipeline.
+
+### Set up and render a lesson
+
+Use an Apple Silicon Mac, macOS 15+, Node.js 22+ and Homebrew. From the repository root:
+
+```sh
+brew install ffmpeg whisper-cpp
+npm ci
+npm run setup
+npm run studio -- doctor
+npm run studio -- new lesson-01
+```
+
+Place the finished recording at `input/lesson-01/video.mp4` and its plain text script alongside it as `script.txt`. Optional images or screen recordings go in `assets/`. Open the repository in Codex and ask it to produce the lesson. The CLI handles analysis and rendering; a Codex session prepares and reviews the creative plan. For a lesson with an approved plan, run `npm run studio -- build lesson-01`.
+
+### Output and checks
+
+Find the final MP4, thumbnail, report, scene checkpoints, and JSON analysis in `output/lesson-01/`. Edit `config/studio.json` for appearance, export and transcription settings. Run `npm run check` for TypeScript and automated tests, or `npm run test:e2e` for the full local transcription and render path. Package installation and the initial model and browser downloads need internet access.
+
+## Русский
+
 Локальный конвейер для оформления **уже смонтированной записи урока**. Вы даёте
 видео и полный текст. В открытом Codex пишете «Смонтируй lesson-01». Codex читает
 материалы, выбирает объясняющие сцены и запускает сборку. Повторяемые операции
@@ -8,13 +34,11 @@
 **Исходный файл не меняется.** Речь не режется, не ускоряется и не переставляется.
 Субтитров, SRT, музыки, аватаров и платных API в базовом конвейере нет.
 
-## Быстрый старт на этом Mac
+### Быстрый старт
 
-Зависимости, multilingual Whisper base и браузер Remotion установлены при разработке.
-Проверка среды:
+Сначала установите зависимости, если ещё этого не сделали. Из корня репозитория:
 
 ```bash
-cd /Users/quisty/Movies/course
 npm run studio -- doctor
 npm run studio -- new lesson-01
 ```
@@ -31,7 +55,7 @@ npm run studio -- new lesson-01
 `storyboard.json`, `creative-plan.json`, `analysis.json`, `final-quality.json` и
 `checkpoints/index.html` с контрольным кадром каждой сцены.
 
-## Установка на другом Mac
+### Установка на другом Mac
 
 Нужны Apple Silicon, современная macOS (Remotion требует macOS 15+), Node.js 22+
 и Homebrew. Сеть нужна только для установки пакетов, модели и браузера.
@@ -54,7 +78,7 @@ Remotion 4.0.539 рекомендует 4.5.4, поэтому его Studio CLI 
 версии. Здесь Zod используется только для JSON-контрактов проекта; совместимость
 проверяется фактическим рендером. Откат на уязвимую версию не требуется.
 
-## Что делает Codex и что делает CLI
+### Что делает Codex и что делает CLI
 
 CLI не содержит скрытого вызова Codex или LLM. Команда `build` нового урока
 останавливается на неподтверждённом творческом плане: художественную часть должен
@@ -77,7 +101,7 @@ CLI не содержит скрытого вызова Codex или LLM. Ком
 npm run studio -- build lesson-01
 ```
 
-## Команды
+### Команды
 
 | Команда после `npm run studio --` | Назначение |
 |---|---|
@@ -96,7 +120,7 @@ npm run studio -- build lesson-01
 `npm run dev` открывает Remotion Studio с приветственной композицией. Обычная работа
 над уроками идёт через CLI/Codex; для быстрого контроля доступны MP4 и PNG.
 
-## Настройка внешнего вида и экспорта
+### Настройка внешнего вида и экспорта
 
 Редактируется один файл `config/studio.json`:
 
@@ -119,7 +143,7 @@ multilingual `ggml-small.bin` из официального репозитори
 и изменить `transcription.model`; это увеличит расход памяти и время анализа.
 Модель/язык участвуют в ключе кэша. Автоматического скачивания модели при обработке нет.
 
-## Повторная обработка и исправление сцены
+### Повторная обработка и исправление сцены
 
 Попросите Codex, например: «В lesson-01 замени сцену scene-4 понятной схемой и
 пересобери». Он изменит творческий план, скомпилирует и отрендерит урок. Сцены
@@ -144,7 +168,7 @@ Whisper заново. Изменение FPS требует повторной �
 может остаться `.cache/<lesson>/lock`: проверьте PID в файле и удалите lock только
 если процесс завершился. Другие уроки имеют независимые данные и блокировки.
 
-## Визуальная библиотека
+### Визуальная библиотека
 
 IntroScene, TalkingHeadScene, SplitScreenScene, CodeExplanationScene,
 AnimatedTextScene, DiagramScene, StepByStepScene, ComparisonScene,
@@ -160,7 +184,7 @@ ImageShowcaseScene, TipScene, SummaryScene, OutroScene и DemoScene.
 типизированные сцены в библиотеку, используя общие токены. Код маркируется
 проверенным только после исполнения/компиляции подходящим инструментом.
 
-## Проверки и их границы
+### Проверки и их границы
 
 Перед экспортом проверяются дорожки, длительность, порядок и полное покрытие сцен,
 ссылки на медиа, содержимое сцен и anchors. Текст автоматически уменьшается до
@@ -183,7 +207,7 @@ Whisper даёт **приблизительные** метки слов. Дол�
 Для очень длинных материалов aligner ограничен 50 млн пар слов, чтобы не исчерпать
 память. Предварительная нарезка дублей и реставрация звука не входят в назначение.
 
-## Проверка установки и тестовые материалы
+### Проверка установки и тестовые материалы
 
 ```bash
 npm run check             # TypeScript + unit/integration tests
@@ -199,7 +223,7 @@ npx tsx scripts/check-russian.ts  # русская синтетическая р
 Результаты: `output/smoke-test/`. Повтор e2e проверяет повторное использование кэша.
 Фактические результаты последнего запуска — `docs/verification-latest.md`.
 
-## Структура
+### Структура
 
 ```text
 input/<lesson>/         video.mp4, script.txt, assets/
