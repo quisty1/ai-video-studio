@@ -41,5 +41,6 @@
   },
   "overrides": {
     "zod": "$zod"
-  }
+  },
+  "packageManager": "npm@11.19.0"
 }
